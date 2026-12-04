@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+#MISE description="Dev server with live reload at http://localhost:4321 (Astro HMR watches src/)"
+npm run dev

@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+#MISE description="Regenerate favicons and the OG image from src/assets/logo/"
+npm run icons

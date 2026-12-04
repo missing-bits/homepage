@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+#MISE description="Serve the built dist/ at http://localhost:4321 (no reload — production-like)"
+#MISE depends=["build"]
+npm run preview

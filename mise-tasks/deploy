@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+#MISE description="Deploy to https://missing-bits.com — pushes master; refuses on any other branch"
+#MISE depends=["build"]
+#MISE confirm="Push master to origin (triggers the production deploy)?"
+set -euo pipefail
+branch=$(git branch --show-current)
+if [ "$branch" != "master" ]; then
+  echo "Refusing to deploy: you are on '$branch', not master." >&2
+  echo "Merge your work into master first (e.g. git switch master && git merge $branch)." >&2
+  exit 1
+fi
+git push origin master

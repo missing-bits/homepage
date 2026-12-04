@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+#MISE description="Build the homepage into dist/ (runs the i18n parity check via prebuild)"
+npm run build
