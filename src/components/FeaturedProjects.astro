@@ -65,6 +65,7 @@ const descriptions = s.projects.descriptions as Record<string, string>;
   /* Controls live in their own row under the cards, never on top of them. */
   #featured-projects { padding-bottom: 3rem; }
   #featured-projects .splide__arrow { background: var(--surface); opacity: 0.9; top: auto; bottom: 0; transform: none; }
+  #featured-projects .splide__arrow:active { opacity: 0.6; }
   #featured-projects .splide__arrow--prev { left: 0; }
   #featured-projects .splide__arrow--next { right: 0; }
   #featured-projects .splide__pagination { bottom: 0.25rem; padding: 0 3rem; }
@@ -76,5 +77,5 @@ const descriptions = s.projects.descriptions as Record<string, string>;
 </style>
 
 <style>
-  .view-all { text-align: right; font-family: var(--font-mono); font-size: 0.9rem; }
+  .view-all { text-align: right; font-size: 0.9rem; }
 </style>
