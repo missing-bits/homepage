@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git status *)",
+      "Bash(git diff *)",
+      "Bash(git log *)",
+      "Bash(git show *)",
+      "Bash(jq *)",
+      "Bash(dig *)",
+      "Bash(mise run build)",
+      "Skill(superpowers:*)",
+      "Skill(working-process:*)"
+    ],
+    "ask": [
+      "Bash(git push *)",
+      "Bash(mise run deploy *)"
+    ]
+  }
+}
