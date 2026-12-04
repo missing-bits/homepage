@@ -3,3 +3,5 @@ dist/
 .astro/
 .superpowers/
 .claude/settings.local.json
+.screenshots/
+.playwright-mcp/

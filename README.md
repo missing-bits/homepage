@@ -6,7 +6,7 @@ Built with [Astro](https://astro.build), hosted on GitHub Pages. Content lives i
 
 ## Quick start
 
-Tools are managed by [mise](https://mise.jdx.dev) (`node`, `gh` — pinned in `mise.toml`):
+Tools are managed by [mise](https://mise.jdx.dev), pinned in `mise.toml`: `node`, plus `@playwright/mcp` for AI agents (needs a system Google Chrome):
 
 ```sh
 mise install        # toolchain

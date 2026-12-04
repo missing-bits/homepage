@@ -1,6 +1,7 @@
 [tools]
 node = "24"
-gh = "2"
+# Agents' browser, started by .mcp.json. Exact pin: a new version can rename the tools the agents call.
+"npm:@playwright/mcp" = "0.0.86"
 
 [tasks.install]
 description = "Install npm dependencies"
