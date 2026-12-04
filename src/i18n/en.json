@@ -6,11 +6,15 @@
   "nav": {
     "services": "Services",
     "projects": "Projects",
-    "contact": "Contact"
+    "contact": "Contact",
+    "label": "Main",
+    "langLabel": "Language",
+    "skip": "Skip to content"
   },
   "hero": {
     "tagline": "We fill in the missing bits.",
-    "about": "Missing Bits is a software development company. We design and build custom software, help teams with architecture and tough technical decisions, and automate the path from code to production."
+    "about": "Missing Bits is a software development company. We design and build custom software, help teams with architecture and tough technical decisions, and automate the path from code to production.",
+    "cta": "Get in touch"
   },
   "services": {
     "heading": "What we do",
@@ -43,7 +47,8 @@
       "salesforce-attachment-download": "Bulk downloader for Salesforce attachments and files.",
       "ai-devcontainer": "Dev container for AI coding agent CLIs (Claude Code, Codex) with isolated environment profiles and persistent agent state.",
       "claude-plugins": "Claude Code plugin marketplace: a spec-driven working process, Python and Salesforce coding standards, and in-repo project memory."
-    }
+    },
+    "metaDescription": "Open-source tools built and maintained by Missing Bits."
   },
   "contact": {
     "heading": "Contact",
@@ -51,7 +56,8 @@
     "reachOut": "The fastest way to reach us:",
     "nipLabel": "Tax ID (NIP)",
     "regonLabel": "REGON",
-    "githubLabel": "GitHub"
+    "githubLabel": "GitHub",
+    "metaDescription": "Contact Missing Bits by e-mail or find us on GitHub."
   },
   "notFound": {
     "title": "404 — these bits are missing",

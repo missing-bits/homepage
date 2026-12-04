@@ -1,5 +1,7 @@
 ---
 import '../styles/global.css';
+import { Image } from 'astro:assets';
+import mark from '../assets/logo/mb_hexagon.png';
 import { t } from '../i18n';
 const en = t('en');
 const pl = t('pl');
@@ -8,6 +10,7 @@ const pl = t('pl');
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <meta name="color-scheme" content="dark" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
     <title>{en.notFound.title}</title>
@@ -15,6 +18,7 @@ const pl = t('pl');
   </head>
   <body>
     <main class="nf">
+      <a href="/" aria-label="Missing Bits"><Image src={mark} alt="" width={64} densities={[1, 2]} loading="eager" /></a>
       <p class="glitch">01101101 0110100_ 011100__ 0111____</p>
       <h1>{en.notFound.title}</h1>
       <p>{en.notFound.body} <a href="/en/">{en.notFound.back}</a></p>
@@ -23,9 +27,10 @@ const pl = t('pl');
       <p lang="pl">{pl.notFound.body} <a href="/pl/">{pl.notFound.back}</a></p>
     </main>
     <style>
-      .nf { padding-top: 15vh; text-align: center; }
+      .nf { padding-top: 10vh; text-align: center; }
+      .nf h1 { font-family: var(--font-mono); font-size: 1.5rem; }
       .glitch { font-family: var(--font-mono); color: var(--brand-cyan); letter-spacing: 0.2em; }
-      hr { border: 0; border-top: 1px solid var(--surface); margin: 3rem auto; max-width: 20rem; }
+      hr { border: 0; border-top: 1px solid var(--brand-navy); margin: 3rem auto; max-width: 20rem; }
     </style>
   </body>
 </html>

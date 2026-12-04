@@ -7,7 +7,7 @@ const s = t(Astro.props.locale);
 ---
 <section id="contact">
   <h1 class="section-heading">{s.contact.heading}</h1>
-  <p>{s.contact.reachOut} <a href={`mailto:${company.email}`}>{company.email}</a></p>
+  <p class="reach">{s.contact.reachOut} <a href={`mailto:${company.email}`}>{company.email}</a></p>
   <dl>
     <dt>{s.contact.githubLabel}</dt>
     <dd><a href="https://github.com/missing-bits">github.com/missing-bits</a></dd>
@@ -30,4 +30,10 @@ const s = t(Astro.props.locale);
   dl { font-family: var(--font-mono); font-size: 0.95rem; }
   dt { color: var(--muted); float: left; clear: left; min-width: 8rem; }
   dd { margin: 0 0 0.5rem 9rem; }
+  .reach { font-size: 1.25rem; }
+  .reach a { display: inline-block; }
+  @media (max-width: 30rem) {
+    dt { float: none; }
+    dd { margin-left: 0; }
+  }
 </style>

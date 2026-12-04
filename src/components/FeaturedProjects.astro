@@ -35,6 +35,12 @@ const descriptions = s.projects.descriptions as Record<string, string>;
         </ul>
       </div>
     </div>
+    <noscript>
+      <style>
+        #featured-projects { visibility: visible; padding-bottom: 0; }
+        #featured-projects .splide__list { flex-direction: column; gap: 1.25rem; }
+      </style>
+    </noscript>
     <p class="view-all"><a href={`/${locale}/projects/`}>{s.projects.viewAll}</a></p>
   </section>
 )}
@@ -56,10 +62,17 @@ const descriptions = s.projects.descriptions as Record<string, string>;
 
 <style is:global>
   #featured-projects .splide__slide .card { height: 100%; display: block; }
-  #featured-projects .splide__arrow { background: var(--surface); opacity: 0.9; }
+  /* Controls live in their own row under the cards, never on top of them. */
+  #featured-projects { padding-bottom: 3rem; }
+  #featured-projects .splide__arrow { background: var(--surface); opacity: 0.9; top: auto; bottom: 0; transform: none; }
+  #featured-projects .splide__arrow--prev { left: 0; }
+  #featured-projects .splide__arrow--next { right: 0; }
+  #featured-projects .splide__pagination { bottom: 0.25rem; padding: 0 3rem; }
   #featured-projects .splide__arrow svg { fill: var(--brand-cyan); }
-  #featured-projects .splide__pagination__page { background: var(--muted); }
-  #featured-projects .splide__pagination__page.is-active { background: var(--brand-cyan); }
+  /* 24px hit area around an 8px dot. */
+  #featured-projects .splide__pagination__page { width: 24px; height: 24px; margin: 0; background: transparent; opacity: 1; transform: none; }
+  #featured-projects .splide__pagination__page::before { content: ''; display: block; width: 8px; height: 8px; margin: auto; border-radius: 50%; background: var(--muted); }
+  #featured-projects .splide__pagination__page.is-active::before { background: var(--brand-cyan); transform: scale(1.4); }
 </style>
 
 <style>

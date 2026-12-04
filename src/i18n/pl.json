@@ -6,11 +6,15 @@
   "nav": {
     "services": "Usługi",
     "projects": "Projekty",
-    "contact": "Kontakt"
+    "contact": "Kontakt",
+    "label": "Główna",
+    "langLabel": "Język",
+    "skip": "Przejdź do treści"
   },
   "hero": {
     "tagline": "Uzupełniamy brakujące bity.",
-    "about": "Missing Bits to firma programistyczna. Projektujemy i budujemy oprogramowanie na zamówienie, wspieramy zespoły w architekturze i trudnych decyzjach technicznych oraz automatyzujemy drogę od kodu do produkcji."
+    "about": "Missing Bits to firma programistyczna. Projektujemy i budujemy oprogramowanie na zamówienie, wspieramy zespoły w architekturze i trudnych decyzjach technicznych oraz automatyzujemy drogę od kodu do produkcji.",
+    "cta": "Napisz do nas"
   },
   "services": {
     "heading": "Czym się zajmujemy",
@@ -43,7 +47,8 @@
       "salesforce-attachment-download": "Masowe pobieranie załączników i plików z Salesforce.",
       "ai-devcontainer": "Dev container dla CLI agentów AI (Claude Code, Codex) z izolowanymi profilami środowisk i trwałym stanem agentów.",
       "claude-plugins": "Marketplace pluginów do Claude Code: proces pracy oparty na specyfikacjach, standardy kodowania Python i Salesforce oraz pamięć projektowa w repozytorium."
-    }
+    },
+    "metaDescription": "Narzędzia open source tworzone i utrzymywane przez Missing Bits."
   },
   "contact": {
     "heading": "Kontakt",
@@ -51,7 +56,8 @@
     "reachOut": "Najszybsza droga kontaktu:",
     "nipLabel": "NIP",
     "regonLabel": "REGON",
-    "githubLabel": "GitHub"
+    "githubLabel": "GitHub",
+    "metaDescription": "Skontaktuj się z Missing Bits mailowo lub znajdź nas na GitHubie."
   },
   "notFound": {
     "title": "404 — tych bitów brakuje",

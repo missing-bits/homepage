@@ -6,12 +6,19 @@ const s = t(Astro.props.locale);
 ---
 <section id="services">
   <h2>{s.services.heading}</h2>
-  <div class="card-grid">
+  <div class="card-grid services">
     {s.services.items.map((item) => (
-      <div class="card">
+      <div>
         <h3>{item.name}</h3>
         <p>{item.description}</p>
       </div>
     ))}
   </div>
 </section>
+
+<style>
+  /* Plain columns: services are not clickable, so they must not look like project cards. */
+  .services { gap: 2rem; }
+  .services h3 { margin: 0 0 0.5rem; font-size: 1.05rem; }
+  .services p { margin: 0; color: var(--muted); }
+</style>

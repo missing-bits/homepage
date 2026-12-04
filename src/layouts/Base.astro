@@ -1,5 +1,7 @@
 ---
 import '../styles/global.css';
+import { Image } from 'astro:assets';
+import mark from '../assets/logo/mb_hexagon.png';
 import { t, type Locale } from '../i18n';
 
 interface Props { locale: Locale; page?: 'home' | 'contact' | 'projects' }
@@ -10,6 +12,8 @@ const subpaths = { home: '', contact: 'contact/', projects: 'projects/' } as con
 const subpath = subpaths[page];
 const titles = { home: s.meta.title, contact: s.contact.pageTitle, projects: s.projects.pageTitle } as const;
 const title = titles[page];
+const descriptions = { home: s.meta.description, contact: s.contact.metaDescription, projects: s.projects.metaDescription } as const;
+const description = descriptions[page];
 const ogLocales: Record<Locale, string> = { en: 'en_US', pl: 'pl_PL' };
 const ogLocale = ogLocales[locale];
 const ogLocaleAlternate = ogLocales[locale === 'en' ? 'pl' : 'en'];
@@ -18,9 +22,10 @@ const ogLocaleAlternate = ogLocales[locale === 'en' ? 'pl' : 'en'];
 <html lang={locale}>
   <head>
     <meta charset="utf-8" />
+    <meta name="color-scheme" content="dark" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
-    <meta name="description" content={s.meta.description} />
+    <meta name="description" content={description} />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="canonical" href={`${site}/${locale}/${subpath}`} />
@@ -30,7 +35,7 @@ const ogLocaleAlternate = ogLocales[locale === 'en' ? 'pl' : 'en'];
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
-    <meta property="og:description" content={s.meta.description} />
+    <meta property="og:description" content={description} />
     <meta property="og:url" content={`${site}/${locale}/${subpath}`} />
     <meta property="og:image" content={`${site}/og-image.png`} />
     <meta property="og:image:width" content="1200" />
@@ -41,18 +46,22 @@ const ogLocaleAlternate = ogLocales[locale === 'en' ? 'pl' : 'en'];
     <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
+    <a class="skip-link" href="#main">{s.nav.skip}</a>
     <header class="site-header">
-      <nav class="site-nav">
+      <a class="home-link" href={`/${locale}/`} aria-label="Missing Bits">
+        <Image src={mark} alt="" width={28} densities={[1, 2]} loading="eager" />
+      </a>
+      <nav class="site-nav" aria-label={s.nav.label}>
         <a href={`/${locale}/#services`}>{s.nav.services}</a>
-        <a href={`/${locale}/projects/`}>{s.nav.projects}</a>
-        <a href={`/${locale}/contact/`}>{s.nav.contact}</a>
+        <a href={`/${locale}/projects/`} aria-current={page === 'projects' ? 'page' : undefined}>{s.nav.projects}</a>
+        <a href={`/${locale}/contact/`} aria-current={page === 'contact' ? 'page' : undefined}>{s.nav.contact}</a>
       </nav>
-      <nav class="lang-switch">
+      <nav class="lang-switch" aria-label={s.nav.langLabel}>
         <a href={`/en/${subpath}`} data-locale="en" aria-current={locale === 'en' ? 'page' : 'false'}>EN</a>
         <a href={`/pl/${subpath}`} data-locale="pl" aria-current={locale === 'pl' ? 'page' : 'false'}>PL</a>
       </nav>
     </header>
-    <main>
+    <main id="main">
       <slot />
     </main>
     <footer class="site-footer">
